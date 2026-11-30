@@ -10,17 +10,19 @@ workflows:
       branch_patterns:
         - pattern: main
           include: true
-          source: true
+          source: false
       cancel_previous_builds: true
     cache:
       cache_paths:
-        - $CM_BUILD_DIR/node_modules
+        - $HOME/.npm
     scripts:
       - name: Install dependencies
         script: |
+          set -e
           npm ci
-      - name: Run checks
+      - name: Type check, build and verify
         script: |
+          set -e
           npm run typecheck
           npm run build
           npm run verify
